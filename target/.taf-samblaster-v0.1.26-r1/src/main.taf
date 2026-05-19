@@ -1,0 +1,2 @@
+<taf-app:container:ghcr.io/taffish/samblaster:0.1.26-r1>
+samblaster ::*ARGV*::
