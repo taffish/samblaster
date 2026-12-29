@@ -1,27 +1,37 @@
 # samblaster
 
-TAFFISH wrapper for [samblaster](https://github.com/GregoryFaust/samblaster),
-the fast C++ tool for marking duplicates in read-id grouped paired-end SAM
-streams and extracting structural-variant evidence reads.
+samblaster marks duplicates in paired-end SAM records grouped by read name and extracts discordant pairs and split reads.
 
-This app packages upstream `samblaster v.0.1.26` as `samblaster 0.1.26-r1`.
-The default TAFFISH command runs the upstream `samblaster` executable directly,
-and command mode remains enabled so the same image can also be inspected with
-`taf-samblaster samblaster ...`.
+> If you use TAFFISH in your research, please [cite the TAFFISH paper](https://doi.org/10.1093/bioinformatics/btag825).
 
-Package metadata:
+**TAFFISH Tool** · `samblaster` · `0.1.26-r1` · [Upstream](https://github.com/GregoryFaust/samblaster) · [TAFFISH Hub](https://taffish.github.io/en/apps/samblaster/0.1.26-r1/)
 
-```text
-name: samblaster
-command: taf-samblaster
-version: 0.1.26-r1
-kind: tool
-image: ghcr.io/taffish/samblaster:0.1.26-r1
-upstream release: v.0.1.26
-upstream runtime banner: samblaster: Version 0.1.26
+**[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
+
+## Installation
+
+New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
+
+Container platforms: `linux/amd64`, `linux/arm64`.
+
+```sh
+taf update
+taf install samblaster 0.1.26-r1
 ```
 
 ## Quick Start
+
+Supply a read-name-grouped `input.sam`. Choose a new output filename.
+
+```sh
+taf-samblaster-v0.1.26-r1 samblaster -i input.sam -o marked.sam
+```
+
+Inspect the flags in `marked.sam`; marking differs from removal.
+
+## Usage
+
+### Additional examples
 
 Show the TAFFISH package version:
 
@@ -66,21 +76,7 @@ taf-samblaster samblaster \
   -u unmapped.fq
 ```
 
-## Input Contract
-
-samblaster works on SAM text, not BAM or CRAM directly. The input SAM must:
-
-```text
-contain sequence header records
-be read-id grouped, so all alignments for a QNAME are adjacent
-use ordinary SAM FLAG, CIGAR, SEQ, and QUAL fields
-```
-
-Aligners such as `bwa mem` naturally produce read-id grouped SAM. Existing BAM
-or coordinate-sorted files should be converted or query-name grouped outside
-this app before they are passed to samblaster.
-
-## Common Pipelines
+### Common Pipelines
 
 This image intentionally packages samblaster only. It does not include `bwa`,
 `samtools`, genome indexes, or downstream SV callers. Use separate TAFFISH apps
@@ -109,7 +105,7 @@ samtools view -h sample.bam \
   | taf-samblaster samblaster -a -e -d sample.disc.sam -s sample.split.sam -o /dev/null
 ```
 
-## Key Options
+### Key Options
 
 ```text
 -i, --input FILE            read SAM from FILE instead of stdin
@@ -128,7 +124,7 @@ samtools view -h sample.bam \
 --version                   print upstream version to stderr
 ```
 
-## Wrapper Notes
+### Wrapper Notes
 
 The TAFFISH wrapper reserves `-h`, `--help`, `-v`, `--version`, `--compile`, and
 `--` for wrapper-level behavior. For upstream option-leading calls, use `--` or
@@ -150,7 +146,31 @@ With `command_mode=true`, `taf-samblaster samblaster ...` runs the executable
 inside the container. The default body also invokes `samblaster` directly, so
 `taf-samblaster -- -i input.sam -o output.sam` is equivalent.
 
-## Outputs
+### TAFFISH help
+
+```sh
+taf-samblaster-v0.1.26-r1 --help
+```
+
+See [this release on TAFFISH Hub](https://taffish.github.io/en/apps/samblaster/0.1.26-r1/) for the original help and, where available, structured guides, parameters and command previews.
+
+## Inputs and Outputs
+
+### Input Contract
+
+samblaster works on SAM text, not BAM or CRAM directly. The input SAM must:
+
+```text
+contain sequence header records
+be read-id grouped, so all alignments for a QNAME are adjacent
+use ordinary SAM FLAG, CIGAR, SEQ, and QUAL fields
+```
+
+Aligners such as `bwa mem` naturally produce read-id grouped SAM. Existing BAM
+or coordinate-sorted files should be converted or query-name grouped outside
+this app before they are passed to samblaster.
+
+### Outputs
 
 By default, samblaster writes all input alignments to SAM output in the same
 order, marking duplicate alignments with SAM FLAG `0x400`. The `--removeDups`
@@ -167,7 +187,38 @@ unmapped FASTQ/FASTA from -u/--unmappedFile
 The unmapped/clipped file is FASTQ when QUAL values are available, otherwise
 FASTA. Clipped-read output requires soft clipping in the input SAM.
 
-## Container Contents
+## Technical Details
+
+Release: [v0.1.26-r1](https://github.com/taffish/samblaster/tree/v0.1.26-r1) · [Package manifest](https://github.com/taffish/samblaster/blob/fa755b58057d9221df816d9f4a5fc1ef8f9d9476/taffish.toml) · Image: `ghcr.io/taffish/samblaster:0.1.26-r1`
+
+<details>
+<summary>Package overview</summary>
+
+TAFFISH wrapper for [samblaster](https://github.com/GregoryFaust/samblaster),
+the fast C++ tool for marking duplicates in read-id grouped paired-end SAM
+streams and extracting structural-variant evidence reads.
+
+This app packages upstream `samblaster v.0.1.26` as `samblaster 0.1.26-r1`.
+The default TAFFISH command runs the upstream `samblaster` executable directly,
+and command mode remains enabled so the same image can also be inspected with
+`taf-samblaster samblaster ...`.
+
+Package metadata:
+
+```text
+name: samblaster
+command: taf-samblaster
+version: 0.1.26-r1
+kind: tool
+image: ghcr.io/taffish/samblaster:0.1.26-r1
+upstream release: v.0.1.26
+upstream runtime banner: samblaster: Version 0.1.26
+```
+
+</details>
+
+<details>
+<summary>Container Contents</summary>
 
 The image contains:
 
@@ -181,7 +232,10 @@ samblaster is a self-contained executable. Source inspection found no runtime
 calls to `bwa`, `samtools`, shells, compressors, databases, or plotting tools.
 Those tools are part of user pipelines, not hidden dependencies of this app.
 
-## Build Notes
+</details>
+
+<details>
+<summary>Build Notes</summary>
 
 The Dockerfile builds from the upstream release tarball:
 
@@ -199,7 +253,10 @@ linux/amd64
 linux/arm64
 ```
 
-## Smoke Coverage
+</details>
+
+<details>
+<summary>Smoke Coverage</summary>
 
 The package smoke checks are self-contained and offline. They verify:
 
@@ -218,7 +275,27 @@ unmapped/clipped FASTQ extraction with -u
 Smoke tests validate the container, command surface, and small functional paths.
 They do not replace full biological validation on production alignment data.
 
-## Upstream
+</details>
+
+<details>
+<summary>Maintainer Commands</summary>
+
+```sh
+taf check
+taf build
+docker build -t ghcr.io/taffish/samblaster:0.1.26-r1 -f docker/Dockerfile .
+taf publish --release --dry-run
+```
+
+</details>
+
+## License and Citation
+
+TAFFISH packaging: `Apache-2.0`.
+
+Upstream license information: MIT.
+
+### Upstream
 
 - Project: samblaster
 - Source: <https://github.com/GregoryFaust/samblaster>
@@ -228,16 +305,11 @@ They do not replace full biological validation on production alignment data.
 - DOI: <https://doi.org/10.1093/bioinformatics/btu314>
 - PMID: <https://pubmed.ncbi.nlm.nih.gov/24812344/>
 
-## Maintainer Commands
-
-```sh
-taf check
-taf build
-docker build -t ghcr.io/taffish/samblaster:0.1.26-r1 -f docker/Dockerfile .
-taf publish --release --dry-run
-```
-
-## License
+### License
 
 The TAFFISH packaging files are licensed under Apache-2.0. Upstream samblaster
 is distributed under the MIT License.
+
+### Citing TAFFISH
+
+Han K et al. [TAFFISH: shell-native command-level reproducibility for bioinformatics](https://doi.org/10.1093/bioinformatics/btag825). *Bioinformatics*. 2026;42(12):btag825.
