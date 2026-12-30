@@ -8,6 +8,10 @@ samblaster marks duplicates in paired-end SAM records grouped by read name and e
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
 
+## What's Included
+
+**SAMBLASTER 0.1.26** provides `samblaster` for marking duplicates and extracting discordant pairs and split reads. It accepts SAM text grouped by read ID. BAM and CRAM inputs require separate conversion.
+
 ## Installation
 
 New to TAFFISH? [Install TAFFISH](https://github.com/taffish/taffish-docs/blob/main/en/quick-start.en.md#install-taffish) and prepare a supported container backend first.
