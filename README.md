@@ -8,7 +8,7 @@ samblaster is developed by the [samblaster project](https://github.com/GregoryFa
 
 **TAFFISH Tool** · `samblaster` · `0.1.26-r1`
 
-📖 **Documentation** — Find installation instructions and package help on [TAFFISH Hub](https://taffish.github.io/en/apps/samblaster/0.1.26-r1/).\
+📖 **Usage guide** — See how to install and use this version on [TAFFISH Hub](https://taffish.github.io/en/apps/samblaster/0.1.26-r1/).\
 📦 **Container images** — Available on [Docker Hub](https://hub.docker.com/r/taffish/samblaster) and [GHCR](https://github.com/taffish/samblaster/pkgs/container/samblaster).
 
 **[Installation](#installation) · [Quick Start](#quick-start) · [Usage](#usage) · [Inputs and Outputs](#inputs-and-outputs) · [Technical Details](#technical-details) · [Citation](#license-and-citation)**
